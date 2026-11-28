@@ -379,46 +379,30 @@ async function newValue(event){
     // console.log(palletvalue);
   };
 
-  async function imagecatcher(event){
+  async function imagecatcher(noteId, imageValue) {
+    const nextImage = imageValue === "null" ? null : imageValue;
 
-    const eventId = event.currentTarget.id;
-    const imagevalue = event.currentTarget.value;
-
-    if(eventId==="input-div"){
-      changepalletimagevalue(imagevalue);
-      
+    if (noteId === "input-div") {
+      changepalletimagevalue(imageValue);
+      return;
     }
 
+    const numericNoteId = Number(noteId);
+    if (!Number.isFinite(numericNoteId)) return;
 
-    const noteid = Number(eventId);
-    if(isNaN(noteid)) return;
+    changeitems((previous) => previous.map((item) =>
+      item.id === numericNoteId ? { ...item, synced: false, image: nextImage } : item
+    ));
 
-
-    changeitems(previous =>
-      previous.map((item)=>
-      item.id === noteid ? {...item,synced:false, image:imagevalue==="null"? null :imagevalue} :item)
-    )
-
-    try{
-      await axios.patch(`${API_URL}/api/notes/${noteid}`,{
-        image:imagevalue==="null"? null :imagevalue
-      },{withCredentials:true});
-
-      changeitems(prev=>
-        prev.map(item=>
-          item.id === noteid ? {...item,synced:true}: item
-        )
-      );
-
-      console.log("New background is set successfully for the note");
-    }catch(error){
-      console.log("Your are offline , Note will be patched later when online");
+    try {
+      await axios.patch(`${API_URL}/api/notes/${numericNoteId}`, { image: nextImage }, { withCredentials: true });
+      changeitems((previous) => previous.map((item) =>
+        item.id === numericNoteId ? { ...item, synced: true } : item
+      ));
+    } catch (error) {
+      console.log("Background image will sync when you are back online");
     }
-
-
-    // console.log(palletimagevalue);
-
-  };
+  }
   // console.log(items);
 
   const [updateboxstate ,changeUpdateboxstate]=useState(false);

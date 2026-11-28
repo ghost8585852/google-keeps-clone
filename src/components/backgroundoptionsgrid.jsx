@@ -59,16 +59,16 @@ function Backgroundoptions( props){
             </div>
             <hr />
             <div className="background-image-container" id={props.id}>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id} value="null" ><HideImageOutlinedIcon /></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-1"> <img  src={bimage1}   className="image"  /></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-2"> <img  src={bimage2}   className="image" /></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-3"> <img  src={bimage3}   className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-4"> <img  src={bimage4}  className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-5"> <img  src={bimage5}   className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-6"> <img  src={bimage6}   className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-7"> <img  src={bimage7}   className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-8"> <img  src={bimage8}   className="image"/></button>
-                <button className="background-image-buttons" onClick={props.imagevaluecatcher} id={props.id}  value="bimage-9"> <img  src={bimage9}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "null")} id={props.id} value="null" ><HideImageOutlinedIcon /></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-1")}  id={props.id}  value="bimage-1"> <img  src={bimage1}   className="image"  /></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-2")}  id={props.id}  value="bimage-2"> <img  src={bimage2}   className="image" /></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-3")}  id={props.id}  value="bimage-3"> <img  src={bimage3}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-4")}  id={props.id}  value="bimage-4"> <img  src={bimage4}  className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-5")}  id={props.id}  value="bimage-5"> <img  src={bimage5}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-6")}  id={props.id}  value="bimage-6"> <img  src={bimage6}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-7")}  id={props.id}  value="bimage-7"> <img  src={bimage7}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-8")}  id={props.id}  value="bimage-8"> <img  src={bimage8}   className="image"/></button>
+                <button className="background-image-buttons" onClick={() => props.imagevaluecatcher(props.id, "bimage-9")}  id={props.id}  value="bimage-9"> <img  src={bimage9}   className="image"/></button>
 
             </div>
 

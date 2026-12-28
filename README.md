@@ -1,4 +1,4 @@
-Markdown Notes – Full-Stack Notes Application
+# Markdown Notes – Full-Stack Notes Application
 
 Markdown Notes is a Google Keep-inspired full-stack note-taking application that allows users to create, organize, manage, and revisit their notes through a clean and intuitive interface.
 

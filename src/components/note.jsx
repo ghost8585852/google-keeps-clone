@@ -10,7 +10,7 @@ import SendIcon from "@mui/icons-material/Send";
 import Markdown from "react-markdown";
 import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
-import { backgroundimages } from "./backgroundoptionsgrid";
+import { backgroundimages } from "./backgroundimages.js";
 import UnarchiveIcon from "@mui/icons-material/Unarchive";
 import { API_URL } from "../fileurl/Url.js";
 
@@ -86,11 +86,35 @@ function Note(props) {
 
   return <>
     <AnimatePresence>
-      {isActive && <motion.div key={`overlay-${props.id}`} className="active-note-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={(event) => { event.stopPropagation(); props.divclose(); }} />}
+      {isActive && <motion.div
+        key={`overlay-${props.id}`}
+        className="active-note-overlay"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.12, ease: "easeOut" }}
+        onClick={(event) => { event.stopPropagation(); props.divclose(); }}
+      />}
+      {isActive && <motion.button
+        key={`close-${props.id}`}
+        type="button"
+        className="active-note-close"
+        aria-label="Close note"
+        initial={{ opacity: 0, scale: 0.82 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.82 }}
+        transition={{ duration: 0.11, ease: "easeOut" }}
+        onClick={(event) => { event.stopPropagation(); props.divclose(); }}
+      ><CloseIcon /></motion.button>}
     </AnimatePresence>
-    {isActive && <button type="button" className="active-note-close" aria-label="Close note" onClick={(event) => { event.stopPropagation(); props.divclose(); }}><CloseIcon /></button>}
     <div style={{ height: isActive && outerDivHeight ? `${outerDivHeight}px` : undefined, marginBottom: isActive ? "15px" : undefined }}>
-      <motion.div ref={noteRef} className={!isActive ? "notes-container" : "active-note"} layout={!isSmallScreen} transition={{ layout: { type: "tween", duration: 0.11, ease: [0.2, 0, 0, 1] } }}
+      <motion.div
+        ref={noteRef}
+        className={!isActive ? "notes-container" : "active-note"}
+        layout={!isSmallScreen}
+        transition={{
+          layout: { type: "spring", stiffness: 1100, damping: 50, mass: 0.8 },
+        }}
         onMouseEnter={() => changeVisibility(true)} onMouseLeave={() => changeVisibility(false)} id={props.id}
         onClick={(event) => { if (!isActive) { heightcheck(); props.divstyle(event); } }}
         style={{ backgroundColor: props.notebackcolor || "", border: props.selectState ? "1px solid red" : "1px solid rgba(252, 252, 252, 0.02)" }}>

@@ -15,6 +15,7 @@
     z-index: 1;
     position:relative;
     cursor: pointer;
+    will-change: transform;
 }
 .notes-container:hover{
     /* transform: scale(1.1);    using this with framer whileHover property */ 
@@ -39,6 +40,7 @@
     line-height: 26px;
     padding-right: 12px;
     box-sizing: border-box;
+    font-size: 15px;
     scrollbar-gutter: stable;
 }
 .active-note >.note-visual-content >.inside-notes-container >.bottom{
@@ -52,7 +54,7 @@
 }
 
 .active-note >.note-visual-content >.note-buttons-grid{
-    background-color: #282727;
+    background-color: #0909095f;
 }
 
 /* Target the scrollbar area */
@@ -136,6 +138,7 @@
   background: white;
   border-radius: 10px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  will-change: transform, width, height;
 
 }
 
@@ -333,6 +336,7 @@
 .active-note .bottom{
     flex: 1;
     min-height: 0;
+    font-size: 15px;
     max-height: none;
 }
 

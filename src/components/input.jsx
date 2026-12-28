@@ -10,6 +10,7 @@ import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "@tiptap/markdown";
 import Placeholder from "@tiptap/extension-placeholder";
 import { Toolbar } from "./toolbar";
+import { backgroundimages as b } from "./backgroundimages";
 
 function InputDiv(props){
 
@@ -124,6 +125,9 @@ const editor = useEditor({
     return(
         <>
         <div className="inputDiv-container" style={{display: clicktracker ? " " :"none",backgroundColor:inputhead.backgroundColor===" " ? "" : inputhead.backgroundColor}}>
+
+            {inputhead.image ? <img className="inputdiv-background-img" src={b[inputhead.image]} alt="Selected-image" /> : null}
+
             <h1 className="inputheading">Add note</h1>
             <input name="title" value={inputhead.title} className="add-input title-div" onChange={inputcheck} placeholder="Title"></input>
         
